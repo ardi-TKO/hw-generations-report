@@ -1,0 +1,447 @@
+/*
+ * COMPONENTS — フォーマル資料スライド型コンポーネント
+ * 全コンポーネントはCSS変数のみ参照（ハードコード色なし）
+ *
+ * スライド型一覧:
+ *   FS1  Cover（表紙）
+ *   FS2  Section Divider（セクション区切り）
+ *   FS3  KV Table（キーバリュー表）
+ *   FS4  Multi-Box Grid（マルチボックス）
+ *   FS5  Two-Panel（2パネル）
+ *   FS6  Achievement Table（達成状況表）
+ *   FS7  Results Dashboard（成果ダッシュボード）
+ *   FS8  Lean Canvas（リーンキャンバス）
+ *   FS9  Labeled Sections（ラベル付きセクション）
+ *   FS10 Organization Table（体制図）
+ *   FS11 Comparison Cards（比較カード）
+ *   FS12 Info Block（情報ブロック）
+ *   FS13 QA Table（QA表）
+ *   FS14 Schedule（スケジュール）
+ */
+
+/* ===== 共通パーツ ===== */
+
+.light-blue-block {
+  background: var(--c-surface);
+  padding: 0.5cm;
+  font-size: var(--fs-body);
+  color: var(--c-emphasis);
+  line-height: 1.5;
+}
+.light-blue-block strong { color: var(--c-text); }
+
+.blue-label {
+  background: var(--c-accent);
+  color: #fff;
+  font-size: var(--fs-small);
+  font-weight: bold;
+  padding: 0.1cm 0.3cm;
+}
+
+.placeholder {
+  background: var(--c-placeholder-bg);
+  border: 1px dashed var(--c-placeholder-border);
+  padding: 0.2cm 0.3cm;
+  border-radius: 3px;
+  color: var(--c-placeholder-text);
+  font-style: italic;
+  font-size: 10pt;
+}
+
+/* ===== FS1: Cover（表紙） ===== */
+
+.cover { display: flex; flex-direction: column; align-items: stretch; }
+.cover-header {
+  padding: 2cm 1.5cm 0.5cm;
+  font-family: var(--font-head);
+  font-size: var(--fs-cover-h);
+  font-weight: bold;
+  color: var(--c-title);
+}
+.cover-graybox {
+  background: var(--c-muted);
+  margin: 0.5cm 1cm;
+  padding: 1cm 1.5cm;
+  flex: 0;
+}
+.cover-graybox p { font-size: var(--fs-cover-txt); color: var(--c-subtle); line-height: 1.6; }
+.cover-line { border: none; border-top: 1.5pt solid var(--c-title); margin: 0 0.85cm; }
+.cover-bottom {
+  padding: 0.5cm 1.5cm;
+  flex: 1;
+  display: flex; flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 0.5cm;
+}
+.cover-bottom .theme { font-size: var(--fs-cover-h); font-weight: bold; color: var(--c-title); margin-bottom: 0.3cm; }
+.cover-bottom .company { font-size: var(--fs-cover-txt); color: var(--c-title); }
+.cover-bottom .id { font-size: var(--fs-id); color: var(--c-subtle); margin-bottom: 0.5cm; }
+
+/* ===== FS2: Section Divider（セクション区切り） ===== */
+
+.slide.section-divider {
+  background: var(--c-section-bg, var(--c-muted));
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: left;
+  font-family: var(--font-head);
+  font-size: var(--fs-section);
+  font-weight: bold;
+  color: var(--c-section-text);
+  padding: 0 3cm;
+}
+
+/* ===== FS3: KV Table（キーバリュー表） ===== */
+
+.kv-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+.kv-table th {
+  background: var(--c-bg);
+  color: var(--c-text);
+  padding: 0.3cm 0.4cm;
+  text-align: left;
+  width: 3.8cm;
+  vertical-align: middle;
+  font-size: var(--fs-subtitle);
+  font-weight: bold;
+  border: 0.25pt solid var(--c-text);
+}
+.kv-table td {
+  padding: 0.3cm 0.5cm;
+  border: 0.25pt solid var(--c-text);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.kv-header { font-size: var(--fs-subtitle); font-weight: bold; color: var(--c-text); }
+.kv-header td { border: none; padding: 0.2cm 0; }
+
+/* ===== FS4: Multi-Box Grid（マルチボックス） ===== */
+
+.box-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.3cm; }
+.box-grid .box {
+  background: var(--c-surface);
+  color: var(--c-emphasis);
+  padding: 0.4cm;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+.box-grid .box strong { color: var(--c-text); display: block; margin-bottom: 0.15cm; }
+
+/* ===== FS5: Two-Panel（2パネル） ===== */
+
+.two-panel { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0.5cm; }
+.panel-stack { display: flex; flex-direction: column; gap: 0.3cm; }
+.panel-box {
+  background: var(--c-surface);
+  padding: 0.4cm;
+  font-size: var(--fs-body);
+  color: var(--c-emphasis);
+}
+.panel-box h4 {
+  background: var(--c-accent);
+  color: #fff;
+  font-size: var(--fs-small);
+  padding: 0.1cm 0.3cm;
+  margin: -0.4cm -0.4cm 0.3cm -0.4cm;
+  font-weight: bold;
+}
+
+/* ===== FS5 variant: Tech Table（技術テーブル） ===== */
+
+.tech-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); margin-top: 0.3cm; }
+.tech-table th {
+  background: var(--c-surface);
+  color: var(--c-text);
+  padding: 0.2cm 0.3cm;
+  text-align: left;
+  font-weight: bold;
+  border: 0.75pt solid var(--c-text);
+}
+.tech-table td { padding: 0.2cm 0.3cm; border: 0.75pt solid var(--c-text); }
+
+/* ===== FS6: Achievement Table（達成状況表） ===== */
+
+.achieve-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+.achieve-table th {
+  background: var(--c-surface);
+  color: var(--c-text);
+  padding: 0.25cm 0.3cm;
+  text-align: center;
+  font-weight: bold;
+  font-size: var(--fs-body);
+  border: 0.75pt solid var(--c-text);
+}
+.achieve-table td {
+  padding: 0.25cm 0.3cm;
+  border: 0.75pt solid var(--c-text);
+  vertical-align: top;
+  line-height: 1.4;
+}
+.achieve-table .pct {
+  text-align: center;
+  font-weight: bold;
+  font-size: var(--fs-subtitle);
+  color: var(--c-text);
+}
+
+/* ===== FS7: Results Dashboard（成果ダッシュボード） ===== */
+
+.results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5cm; }
+.result-card { background: var(--c-surface); padding: 0.4cm; }
+.result-card h4 { font-size: var(--fs-small); color: var(--c-text); margin-bottom: 0.15cm; font-weight: bold; }
+.big-number { font-size: var(--fs-big-num); font-weight: bold; color: var(--c-text); text-align: center; margin: 0.1cm 0; }
+.big-number span { font-size: 10pt; color: var(--c-title); }
+
+/* ===== FS8: Lean Canvas（リーンキャンバス） ===== */
+
+.canvas {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: auto 1fr auto 1fr auto 1fr;
+  grid-template-areas:
+    "h1  h2  h3  h4  h5"
+    "c1  c2  c3  c4  c5"
+    "c1  sh2 c3  sh4 c5"
+    "c1  sc2 c3  sc4 c5"
+    "bh1 bh1 bh1 bh2 bh2"
+    "bc1 bc1 bc1 bc2 bc2";
+  gap: 0;
+  font-size: var(--fs-tiny);
+  width: 100%;
+  border: 1pt solid var(--c-border);
+  flex: 1;
+}
+.canvas-header {
+  background: var(--c-accent);
+  color: #fff;
+  font-size: var(--fs-tiny);
+  font-weight: bold;
+  padding: 0.15cm 0.2cm;
+  text-align: center;
+  border: 0.5pt solid var(--c-accent);
+}
+.canvas-cell {
+  background: var(--c-bg);
+  border: 1pt solid var(--c-border);
+  padding: 0.2cm;
+  line-height: 1.4;
+  color: var(--c-text);
+}
+
+/* ===== FS9: Labeled Sections（ラベル付きセクション） ===== */
+
+.labeled-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 0.5cm; }
+
+/* ===== FS10: Organization Table（体制図） ===== */
+
+.org-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+.org-table th {
+  background: var(--c-surface);
+  color: var(--c-text);
+  padding: 0.25cm;
+  text-align: center;
+  font-weight: bold;
+  border: 0.75pt solid var(--c-text);
+}
+.org-table td {
+  padding: 0.25cm;
+  border: 0.75pt solid var(--c-text);
+  text-align: center;
+  vertical-align: top;
+}
+.org-table thead th { background: var(--c-accent); color: #fff; }
+
+/* ===== FS11: Comparison Cards（比較カード） ===== */
+
+.comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5cm; margin-bottom: 0.4cm; }
+.comp-card { background: var(--c-surface); padding: 0.5cm; }
+.comp-card h4 { color: var(--c-text); margin-bottom: 0.2cm; font-weight: bold; }
+.reason-box { background: var(--c-surface); padding: 0.5cm; }
+.reason-box h4 { color: var(--c-accent); margin-bottom: 0.2cm; font-weight: bold; }
+
+/* ===== FS12: Info Block（情報ブロック） ===== */
+/* .light-blue-block（共通パーツ）を使用 */
+
+/* ===== FS13: QA Table（QA表） ===== */
+
+.qa-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); table-layout: fixed; }
+.qa-table th {
+  background: var(--c-muted);
+  color: var(--c-text);
+  padding: 0.3cm;
+  text-align: center;
+  width: 3.8cm;
+  vertical-align: middle;
+  font-size: var(--fs-subtitle);
+  font-weight: bold;
+  border: 0.25pt solid var(--c-text);
+}
+.qa-table td {
+  padding: 0.4cm;
+  border: 0.25pt solid var(--c-text);
+  vertical-align: top;
+  color: var(--c-border);
+  font-style: italic;
+  word-wrap: break-word;
+}
+
+/* ===== FS14: Schedule（スケジュール） ===== */
+
+.schedule-table { width: 100%; border-collapse: collapse; font-size: var(--fs-micro); table-layout: fixed; }
+.schedule-table td, .schedule-table th { height: auto; }
+.schedule-table th {
+  background: var(--c-surface);
+  color: var(--c-text);
+  padding: 0.2cm 0.3cm;
+  text-align: center;
+  font-weight: bold;
+  border: 0.75pt solid var(--c-text);
+}
+.schedule-table td {
+  padding: 0.2cm 0.3cm;
+  border: 0.75pt solid var(--c-text);
+  text-align: center;
+  vertical-align: top;
+}
+.schedule-table td:first-child { text-align: left; font-weight: bold; }
+.gantt {
+  background: var(--c-primary);
+  color: #fff;
+  border-radius: 2px;
+  padding: 0.1cm 0.2cm;
+  font-size: var(--fs-micro);
+  display: inline-block;
+}
+
+/* ===== FS15: Timeline（タイムライン） ===== */
+
+.timeline-h {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+}
+.timeline-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  text-align: center;
+}
+.timeline-dot {
+  width: 0.8cm;
+  height: 0.8cm;
+  border-radius: 50%;
+  background: var(--c-accent);
+}
+.timeline-line {
+  height: 2px;
+  background: var(--c-border);
+  flex: 0 0 4cm;
+  align-self: center;
+  margin-top: 0.4cm;
+}
+.timeline-node .tl-year { font-size: var(--fs-subtitle); font-weight: bold; margin-top: 0.4cm; }
+.timeline-node .tl-name { font-size: var(--fs-body); font-weight: 600; margin-top: 0.1cm; }
+.timeline-node .tl-desc { font-size: var(--fs-small); color: var(--c-subtle); margin-top: 0.05cm; }
+
+/* ===== FS16: Gen Comparison Table（世代比較テーブル） ===== */
+
+.gen-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+.gen-table th {
+  padding: 0.25cm 0.3cm;
+  text-align: center;
+  font-weight: bold;
+  border: 0.75pt solid var(--c-border);
+  background: var(--c-surface);
+}
+.gen-table td {
+  padding: 0.2cm 0.3cm;
+  border: 0.75pt solid var(--c-border);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.gen-table .row-header {
+  font-weight: bold;
+  background: var(--c-surface);
+  width: 3.2cm;
+  text-align: left;
+}
+.gen-badge {
+  display: inline-block;
+  padding: 0.05cm 0.25cm;
+  border-radius: 3px;
+  font-size: var(--fs-tiny);
+  font-weight: bold;
+  color: #fff;
+}
+
+/* ===== FS17: Photo Gallery（フォトギャラリー） ===== */
+
+.photo-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4cm; }
+.photo-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3cm; }
+.photo-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5cm; }
+.photo-frame { overflow: hidden; }
+.photo-frame img {
+  width: 100%; display: block;
+  background: #f5f5f5;
+}
+/* Two-panel内の写真: contain（トリミングしない） */
+.two-panel .photo-frame img {
+  height: auto; max-height: 13cm;
+  object-fit: contain;
+}
+/* グリッド内の写真: 高さ統一+cover（トリミングで揃える） */
+.photo-grid-2 .photo-frame img { height: 12cm; object-fit: cover; }
+.photo-grid-3 .photo-frame img { height: 10cm; object-fit: cover; }
+.photo-grid-4 .photo-frame img { height: 8cm; object-fit: cover; }
+.photo-frame figcaption,
+.photo-frame .caption {
+  font-size: var(--fs-tiny);
+  color: var(--c-subtle);
+  margin-top: 0.15cm;
+  line-height: 1.4;
+}
+
+/* ===== FS18: Step List（ステップリスト） ===== */
+
+.step-list {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+}
+.step-list li {
+  counter-increment: step;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4cm;
+  padding: 0.3cm 0;
+  border-bottom: 1px solid var(--c-border);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+.step-list li:last-child { border-bottom: none; }
+.step-list li::before {
+  content: counter(step);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0.7cm;
+  height: 0.7cm;
+  background: var(--c-accent);
+  color: #fff;
+  font-weight: bold;
+  font-size: var(--fs-small);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 0.05cm;
+}
+.step-list li strong { display: block; }
+.step-list .step-desc { font-size: var(--fs-small); color: var(--c-subtle); }
+
+/* ===== Shared: Spec Grid（スペックグリッド） ===== */
+
+.spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.15cm 0.5cm; }
+.spec-item { padding: 0.15cm 0; border-bottom: 1px solid var(--c-border); }
+.spec-label { font-size: var(--fs-tiny); color: var(--c-subtle); margin-bottom: 0.05cm; }
+.spec-value { font-size: var(--fs-body); font-weight: 600; }

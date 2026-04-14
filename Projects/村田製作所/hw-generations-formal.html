@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>HW世代記録 — スマートインソール3世代の変遷</title>
+<link rel="stylesheet" href="../../shared/templates/formal-slides/themes/hw-internal.css">
+<link rel="stylesheet" href="../../shared/templates/formal-slides/base-slide.css">
+<link rel="stylesheet" href="../../shared/templates/formal-slides/components.css">
+<style>
+  body { counter-reset: slide-num; }
+  .slide { counter-increment: slide-num; position: relative; }
+  .slide::after {
+    content: counter(slide-num);
+    position: absolute;
+    bottom: 0.3cm;
+    right: 0.5cm;
+    font-size: 8pt;
+    color: rgba(0,0,0,0.25);
+    font-family: var(--font-body);
+  }
+  .slide.section-divider::after {
+    color: rgba(255,255,255,0.3);
+  }
+</style>
+</head>
+<body>
+<button class="pdf-btn" onclick="window.print()">PDF ダウンロード</button>
+
+<!-- ===== Slide 01: Cover ===== -->
+<section class="slide content-slide" style="display:flex;flex-direction:column;justify-content:center;">
+  <div style="border-top:3px solid var(--c-text);padding-top:0.6cm;display:inline-block;">
+    <div class="slide-title" style="font-size:var(--fs-cover-h);margin:0;">HW世代記録</div>
+  </div>
+  <p style="font-size:var(--fs-subtitle);color:var(--c-subtle);margin-top:0.3cm;">スマートインソール3世代の変遷</p>
+  <p style="font-size:var(--fs-small);color:var(--c-text);margin-top:0.6cm;line-height:1.8;max-width:22cm;">
+    FlicFitスマートインソールのHW開発記録。2021年の研究開発から現在の量産フェーズまで、<br>
+    tg0・PSNRD・テクネライフの各世代における仕様・体制・判明した問題を整理する。
+  </p>
+  <div style="display:flex;gap:0.5cm;align-items:center;margin-top:0.8cm;">
+    <span class="gen-badge" style="background:var(--c-gen1);">tg0</span>
+    <span style="color:var(--c-subtle);">→</span>
+    <span class="gen-badge" style="background:var(--c-gen2);">PSNRD</span>
+    <span style="color:var(--c-subtle);">→</span>
+    <span class="gen-badge" style="background:var(--c-gen3);">テクネライフ</span>
+  </div>
+  <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-top:1cm;">FlicFit Inc. | 2026-04-08 | 社内技術記録</p>
+</section>
+
+<!-- ===== Slide 02: Timeline (FS15) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">2021年から3世代の経緯</div>
+  <hr class="divider-line">
+  <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-bottom:0.3cm;">開発パートナーと目的が世代ごとに変化。英国→日本大手→日中スタートアップ連携へ推移</p>
+  <div class="timeline-h" style="margin-top:0.8cm;">
+    <div class="timeline-node">
+      <div class="timeline-dot" style="background:var(--c-gen1);"></div>
+      <p class="tl-year" style="color:var(--c-gen1);">2021</p>
+      <p class="tl-name">第1世代: tg0</p>
+      <p class="tl-desc">研究開発・プロトタイプ</p>
+      <p style="font-size:var(--fs-tiny);color:var(--c-subtle);margin-top:0.2cm;max-width:8cm;">英国Tangi0 Ltd委託。独自静電容量式<br>センサー。BT不安定+量産非対応が判明</p>
+    </div>
+    <div class="timeline-line"></div>
+    <div class="timeline-node">
+      <div class="timeline-dot" style="background:var(--c-gen2);"></div>
+      <p class="tl-year" style="color:var(--c-gen2);">2023</p>
+      <p class="tl-name">第2世代: PSNRD</p>
+      <p class="tl-desc">アルゴリズム検証</p>
+      <p style="font-size:var(--fs-tiny);color:var(--c-subtle);margin-top:0.2cm;max-width:8cm;">パナソニックSNRD。「動けばOK」方針で<br>歩行データ収集と解析手法を確立</p>
+    </div>
+    <div class="timeline-line"></div>
+    <div class="timeline-node">
+      <div class="timeline-dot" style="background:var(--c-gen3);"></div>
+      <p class="tl-year" style="color:var(--c-gen3);">2025〜</p>
+      <p class="tl-name">第3世代: テクネライフ</p>
+      <p class="tl-desc">量産・製品化</p>
+      <p style="font-size:var(--fs-tiny);color:var(--c-subtle);margin-top:0.2cm;max-width:8cm;">HW専門2名体制+深圳Olive Technology。<br>ES→CS→MP 1,500台のパイプライン</p>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5cm;margin-top:0.6cm;">
+    <figure class="photo-frame" style="text-align:center;">
+      <img src="hw-generations-slides/assets/tg0_insole_bottom_photo.png" alt="tg0" style="height:5.5cm;object-fit:contain;background:#fff;">
+      <figcaption style="font-size:var(--fs-tiny);">tg0 — ワンピース一体型</figcaption>
+    </figure>
+    <figure class="photo-frame" style="text-align:center;">
+      <img src="hw-generations-slides/assets/pana_insole_exterior_top.png" alt="PSNRD" style="height:5.5cm;object-fit:contain;background:#fff;">
+      <figcaption style="font-size:var(--fs-tiny);">PSNRD — アルゴリズム検証機</figcaption>
+    </figure>
+    <figure class="photo-frame" style="text-align:center;">
+      <img src="hw-generations-slides/assets/ardi_pair_with_charger.png" alt="ardi" style="height:5.5cm;object-fit:contain;background:#fff;">
+      <figcaption style="font-size:var(--fs-tiny);">ardi — 量産製品+充電ドック</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== Slide 03: Key Numbers (FS7 variant) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">3世代の主要指標</div>
+  <hr class="divider-line">
+  <div class="subtitle-bar">3世代を通じた主要な数字。開発パートナー・センサー方式・MCU・量産目標の推移</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.5cm;margin-top:0.4cm;">
+    <div class="result-card" style="text-align:center;padding:0.6cm 0.4cm;">
+      <div class="big-number">3<span style="font-size:var(--fs-body);">社</span></div>
+      <h4 style="font-size:var(--fs-body);margin-top:0.2cm;">開発パートナー</h4>
+      <p style="font-size:var(--fs-tiny);color:var(--c-subtle);margin-top:0.2cm;">UK → 日本大手 →<br>日本スタートアップ</p>
+    </div>
+    <div class="result-card" style="text-align:center;padding:0.6cm 0.4cm;">
+      <div class="big-number">2<span style="font-size:var(--fs-body);">方式</span></div>
+      <h4 style="font-size:var(--fs-body);margin-top:0.2cm;">センサー変遷</h4>
+      <p style="font-size:var(--fs-tiny);color:var(--c-subtle);margin-top:0.2cm;">静電容量式 →<br>抵抗膜式+IMU</p>
+    </div>
+    <div class="result-card" style="text-align:center;padding:0.6cm 0.4cm;">
+      <div class="big-number">3<span style="font-size:var(--fs-body);">世代</span></div>
+      <h4 style="font-size:var(--fs-body);margin-top:0.2cm;">MCU進化</h4>
+      <p style="font-size:var(--fs-tiny);color:var(--c-subtle);margin-top:0.2cm;">不明 → nRF5 →<br>nRF54L15 (M33)</p>
+    </div>
+    <div class="result-card" style="text-align:center;padding:0.6cm 0.4cm;">
+      <div class="big-number" style="font-size:22pt;">1,500<span style="font-size:var(--fs-body);">台</span></div>
+      <h4 style="font-size:var(--fs-body);margin-top:0.2cm;">量産目標</h4>
+      <p style="font-size:var(--fs-tiny);color:var(--c-subtle);margin-top:0.2cm;">Makuake配布 +<br>ES 200台</p>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.5cm;margin-top:0.4cm;">
+    <div class="result-card" style="text-align:center;padding:0.6cm 0.4cm;">
+      <div class="big-number" style="font-size:20pt;">£183K</div>
+      <h4 style="font-size:var(--fs-body);margin-top:0.2cm;">tg0コスト</h4>
+      <p style="font-size:var(--fs-tiny);color:var(--c-subtle);margin-top:0.2cm;">VAT別<br>5ペア / 28週間</p>
+    </div>
+    <div class="result-card" style="text-align:center;padding:0.6cm 0.4cm;">
+      <div class="big-number" style="font-size:18pt;">3,700<span style="font-size:var(--fs-body);">万円</span></div>
+      <h4 style="font-size:var(--fs-body);margin-top:0.2cm;">PSNRD金型</h4>
+      <p style="font-size:var(--fs-tiny);color:var(--c-subtle);margin-top:0.2cm;">税込<br>継続発注前提の価格</p>
+    </div>
+    <div class="result-card" style="text-align:center;padding:0.6cm 0.4cm;">
+      <div class="big-number" style="font-size:20pt;">60<span style="font-size:var(--fs-body);">h+</span></div>
+      <h4 style="font-size:var(--fs-body);margin-top:0.2cm;">現行駆動時間</h4>
+      <p style="font-size:var(--fs-tiny);color:var(--c-subtle);margin-top:0.2cm;">8h×7日連続使用<br>マグネット充電2h</p>
+    </div>
+    <div class="result-card" style="text-align:center;padding:0.6cm 0.4cm;">
+      <div class="big-number" style="font-size:20pt;">IPX7</div>
+      <h4 style="font-size:var(--fs-body);margin-top:0.2cm;">防水等級</h4>
+      <p style="font-size:var(--fs-tiny);color:var(--c-subtle);margin-top:0.2cm;">現行テクネライフ<br>tg0は水没5分クリア</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Slide 04: Section Divider — 世代比較 (FS2) ===== -->
+<section class="slide section-divider">
+  <div>
+    <p style="font-size:var(--fs-small);color:rgba(255,255,255,0.6);margin-bottom:0.3cm;">SECTION</p>
+    世代比較
+    <p style="font-size:var(--fs-subtitle);font-weight:400;color:rgba(255,255,255,0.7);margin-top:0.3cm;">3世代を並べて見る</p>
+  </div>
+</section>
+
+<!-- ===== Slide 05: 基本情報比較 (FS16) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">基本情報の世代変化</div>
+  <hr class="divider-line">
+  <table class="gen-table">
+    <thead>
+      <tr>
+        <th style="width:3.2cm;"></th>
+        <th><span class="gen-badge" style="background:var(--c-gen1);">第1世代</span> tg0</th>
+        <th><span class="gen-badge" style="background:var(--c-gen2);">第2世代</span> PSNRD</th>
+        <th><span class="gen-badge" style="background:var(--c-gen3);">第3世代</span> テクネライフ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="row-header">時期</td><td>2021年4〜10月</td><td>〜2023年6月</td><td>2025年〜現在</td></tr>
+      <tr><td class="row-header">パートナー</td><td>TG0 (Tangi0 Ltd)<br>英国ロンドン</td><td>パナソニック<br>SNRD</td><td>テクネライフ +<br>Olive Technology</td></tr>
+      <tr><td class="row-header">目的</td><td>技術検証<br>プロトタイプ</td><td>アルゴリズム開発<br>「動けばOK」</td><td>量産・製品化</td></tr>
+      <tr><td class="row-header">試作数</td><td>5ペア</td><td>不明</td><td>ES 200台 → MP 1,500台</td></tr>
+      <tr><td class="row-header">コスト</td><td>£183,000 (VAT別)</td><td>37,259,200円<br>(金型込)</td><td>デバッグボード<br>5セット: 60万円</td></tr>
+      <tr><td class="row-header">製造拠点</td><td>英国</td><td>日本</td><td>中国深圳<br>(Olive Technology 100名)</td></tr>
+      <tr><td class="row-header">設計思想</td><td>ワンピース一体型<br>非電子材料センサー</td><td>HWは手段<br>データ取得優先</td><td>分離型構造<br>量産ライン最適化</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===== Slide 06: 技術スペック比較 (FS16) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">技術スペックの世代進化</div>
+  <hr class="divider-line">
+  <table class="gen-table">
+    <thead>
+      <tr>
+        <th style="width:3.2cm;"></th>
+        <th><span class="gen-badge" style="background:var(--c-gen1);">第1世代</span> tg0</th>
+        <th><span class="gen-badge" style="background:var(--c-gen2);">第2世代</span> PSNRD</th>
+        <th><span class="gen-badge" style="background:var(--c-gen3);">第3世代</span> テクネライフ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="row-header">センサー</td><td>静電容量式<br>(TG0独自) 12点</td><td>圧力センサー +<br>加速度計</td><td>加速度+角速度+<br>感圧センサー</td></tr>
+      <tr><td class="row-header">MCU</td><td>外部メモリ付き<br>(型番不明)</td><td>Nordic nRF5<br>SDK 17.1.0</td><td>Nordic nRF54L15<br>Cortex-M33 @128MHz</td></tr>
+      <tr><td class="row-header">通信</td><td>BLE 5<br>(PCドングル経由)</td><td>Bluetooth</td><td>Bluetooth (2.4GHz)</td></tr>
+      <tr><td class="row-header">バッテリー</td><td>ワイヤレス充電<br>30時間駆動</td><td>内蔵<br>(常時ON)</td><td>マグネット式充電<br>60h+駆動</td></tr>
+      <tr><td class="row-header">UI</td><td>PC Unity UI +<br>Web</td><td>なし<br>(データ収集のみ)</td><td>スマホアプリ (ardi)<br>iOS 14+</td></tr>
+      <tr><td class="row-header">防水</td><td>水没5分試験クリア</td><td>不明</td><td>IPX7</td></tr>
+      <tr><td class="row-header">IMU</td><td>なし</td><td>加速度計内蔵</td><td>ICM-42670<br>(6軸 加速度+ジャイロ)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===== Slide 07: Section Divider — 第1世代 (FS2) ===== -->
+<section class="slide section-divider">
+  <div>
+    <span class="gen-badge" style="background:var(--c-gen1);font-size:var(--fs-subtitle);">第1世代</span>
+    <p style="margin-top:0.3cm;">tg0 — 研究開発</p>
+    <p style="font-size:var(--fs-subtitle);font-weight:400;color:rgba(255,255,255,0.7);margin-top:0.3cm;">2021年 | 英国ロンドン | Balance+ Phase 1</p>
+  </div>
+</section>
+
+<!-- ===== Slide 08: tg0 経緯 (FS5 Two-Panel) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">tg0: 経緯と方針転換</div>
+  <hr class="divider-line">
+  <div class="two-panel">
+    <div>
+      <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-bottom:0.3cm;">英国ロンドンのスタートアップ TG0 (Tangi0 Ltd) に委託したプロトタイプ開発。非電子材料から静電容量センサーを作る独自技術を持っていた。</p>
+      <ul style="font-size:var(--fs-body);line-height:1.8;">
+        <li>非電子材料から3次元静電容量センサーを作る<br>TG0独自技術でFlicFit向けプロト開発を委託</li>
+        <li>POはFlicFit側で設置。開発期間28週間、<br>プロトタイプ5ペアを納品</li>
+        <li>BT通信の不安定さと量産非対応が判明 —<br>ワンピースデザインの物理的制約が根本原因</li>
+        <li>FlicFit側で再設計する方針に転換。<br>tg0の技術は研究レベルにとどまると判断</li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.3cm;">
+      <figure class="photo-frame">
+        <img src="hw-generations-slides/assets/tg0_insole_bottom_photo.png" alt="tg0インソール裏面" style="max-height:10cm;">
+        <figcaption>tg0インソール裏面。センサーグリッドと中央の電子モジュール</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Slide 09: tg0 フォトギャラリー (FS17) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">tg0 ハードウェア実物</div>
+  <hr class="divider-line">
+  <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-bottom:0.3cm;">非電子材料から作られた独自の静電容量式センサーの構造。FPCセンサーボード、MCU・アンテナ部の実装、CAD断面設計を記録。</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr 0.6fr;gap:0.4cm;">
+    <figure class="photo-frame">
+      <img src="hw-generations-slides/assets/tg0_fpc_sensor_board_full.png" alt="FPCセンサーボード全体" style="height:9cm;object-fit:cover;width:100%;">
+      <figcaption>FPCセンサーボード全体。オレンジ基板に<br>センサーパッドが配列。12点の静電容量式</figcaption>
+    </figure>
+    <figure class="photo-frame">
+      <img src="hw-generations-slides/assets/tg0_mcu_antenna_zoom.jpg" alt="MCU・アンテナ部拡大" style="height:9cm;object-fit:cover;width:100%;">
+      <figcaption>MCU・アンテナ部の拡大。コアエレクトロニクス<br>の実装。BLE 5通信モジュールを含む</figcaption>
+    </figure>
+    <figure class="photo-frame">
+      <img src="hw-generations-slides/assets/tg0_cad_side_section.png" alt="CAD断面図" style="height:9cm;object-fit:contain;width:100%;background:#fff;">
+      <figcaption>CAD断面図。かかと部にバッテリーと<br>PCBを集約、全体厚10mm</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== Slide 10: tg0 スペック (FS5 Two-Panel + Spec Grid) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">tg0: HW仕様詳細</div>
+  <hr class="divider-line">
+  <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-bottom:0.3cm;">静電容量式12点センサー、BLE 5通信、ワイヤレス充電。防水試験（靴ごと水没5分）もクリア済み。</p>
+  <div class="two-panel">
+    <div class="spec-grid">
+      <div class="spec-item">
+        <p class="spec-label">センサー方式</p>
+        <p class="spec-value">TG0独自 静電容量式 12点</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">通信</p>
+        <p class="spec-value">BLE 5 (PCドングル経由)</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">バッテリー</p>
+        <p class="spec-value">ワイヤレス充電 / 30h駆動</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">インソール厚さ</p>
+        <p class="spec-value">10mm</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">サンプリング</p>
+        <p class="spec-value">最低60Hz</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">プロトタイプ</p>
+        <p class="spec-value">5ペア / 28週間</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">予算</p>
+        <p class="spec-value">£183,000 (VAT別)</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">防水</p>
+        <p class="spec-value">水没5分試験クリア</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">UI</p>
+        <p class="spec-value">PC Unity UI + Web</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">構造</p>
+        <p class="spec-value">ワンピース一体型</p>
+      </div>
+    </div>
+    <figure class="photo-frame">
+      <img src="hw-generations-slides/assets/tg0_cad_side_section.png" alt="tg0 CAD断面図" style="background:#fff;">
+      <figcaption>断面構造 — バッテリー・Flex PCB・Hard PCB。<br>かかと部に電子部品を集約する設計</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== Slide 11: tg0 課題 (FS18 Step List) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">tg0: 判明した問題点と次世代への教訓</div>
+  <hr class="divider-line">
+  <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-bottom:0.3cm;">BT通信不安定はワンピースデザインの物理的制約による。静電容量式は量産ライン適性がない。これらを踏まえ次世代の方針を決定。</p>
+  <ol class="step-list">
+    <li><div><strong>BT通信の不安定さ</strong><span class="step-desc">ワンピースデザインの物理的制約。アンテナとセンサー基板の距離が近すぎ、干渉が発生。量産での再現性が取れない</span></div></li>
+    <li><div><strong>静電容量式センサーの量産適性</strong><span class="step-desc">TG0独自の非電子材料センサーは量産ラインでの安定製造が困難。個体間ばらつきが大きく、キャリブレーション手法も未確立</span></div></li>
+    <li><div><strong>製造体制の限界</strong><span class="step-desc">TG0はプロトタイプ特化の研究開発企業。量産対応の体制・品質管理プロセスを持っておらず、スケールアップが不可能</span></div></li>
+    <li><div><strong>COVID-19の影響</strong><span class="step-desc">英国での工場遅延によりスケジュール超過。リモートでの品質管理にも限界があり、物理的な製造立ち会いが必要と判明</span></div></li>
+  </ol>
+  <div style="background:var(--c-surface);padding:0.3cm 0.5cm;margin-top:0.3cm;font-size:var(--fs-small);">
+    <strong>→ 次世代への方針:</strong> FlicFit側で再設計。量産実績のある国内メーカーへ切り替え。センサー方式も再検討。
+  </div>
+</section>
+
+<!-- ===== Slide 12: Section Divider — 第2世代 (FS2) ===== -->
+<section class="slide section-divider">
+  <div>
+    <span class="gen-badge" style="background:var(--c-gen2);font-size:var(--fs-subtitle);">第2世代</span>
+    <p style="margin-top:0.3cm;">PSNRD — アルゴリズム検証</p>
+    <p style="font-size:var(--fs-subtitle);font-weight:400;color:rgba(255,255,255,0.7);margin-top:0.3cm;">〜2023年 | 日本 | パナソニック SNRD</p>
+  </div>
+</section>
+
+<!-- ===== Slide 13: PSNRD 経緯 (FS5 Two-Panel) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">「動けばOK」— HWよりアルゴリズム精度を優先</div>
+  <hr class="divider-line">
+  <div class="two-panel">
+    <div>
+      <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-bottom:0.3cm;">tg0の量産困難を受けて大手メーカー経由でHWを製作。HW完成度よりもアルゴリズム精度向上に集中した時期。</p>
+      <ul style="font-size:var(--fs-body);line-height:1.8;">
+        <li>tg0の量産困難を受けて<br>大手メーカー経由でHW製作</li>
+        <li>主目的はアルゴリズムの開発・検証。<br>歩行データ収集と解析手法の確立</li>
+        <li>量産設計は次世代に委ね、<br>センサーデータの正確な取得を優先</li>
+      </ul>
+      <div class="spec-grid" style="margin-top:0.4cm;">
+        <div class="spec-item">
+          <p class="spec-label">MCU / SDK</p>
+          <p class="spec-value">Nordic nRF5 SDK 17.1.0</p>
+        </div>
+        <div class="spec-item">
+          <p class="spec-label">金型コスト</p>
+          <p class="spec-value">37,259,200円 (税込)</p>
+        </div>
+        <div class="spec-item">
+          <p class="spec-label">電源</p>
+          <p class="spec-value">常時ON（スイッチなし）</p>
+        </div>
+        <div class="spec-item">
+          <p class="spec-label">センサー</p>
+          <p class="spec-value">圧力 + 加速度計</p>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.3cm;">
+      <figure class="photo-frame">
+        <img src="hw-generations-slides/assets/pana_insole_exterior_top.png" alt="PSNRDインソール外観（表面）" style="max-height:6cm;">
+        <figcaption>表面。滑らかな仕上げ</figcaption>
+      </figure>
+      <figure class="photo-frame">
+        <img src="hw-generations-slides/assets/pana_internal_board_R07.png" alt="PSNRD内部基板" style="max-height:6cm;">
+        <figcaption>内部基板。バッテリー+PCB+センサー構成</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Slide 14: PSNRD フォトギャラリー (FS17) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">PSNRD 内部構造と開発環境</div>
+  <hr class="divider-line">
+  <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-bottom:0.3cm;">基板写真では内蔵バッテリーとPCBコンポーネントが確認できる。J-Link接続はデバッグ環境の構成。MCUボードダイアグラムが回路設計の全体像を示す。</p>
+  <div class="photo-grid-4">
+    <figure class="photo-frame">
+      <img src="hw-generations-slides/assets/pana_internal_board_R07.png" alt="内部基板 R07">
+      <figcaption>内部基板 (R07)。<br>バッテリーとPCBコンポーネント</figcaption>
+    </figure>
+    <figure class="photo-frame">
+      <img src="hw-generations-slides/assets/pana_internal_board_L07.png" alt="内部基板 L07">
+      <figcaption>内部基板 (L07)。<br>左足側の実装構成</figcaption>
+    </figure>
+    <figure class="photo-frame">
+      <img src="hw-generations-slides/assets/pana_jlink_connection.png" alt="J-Link接続">
+      <figcaption>J-Link + UARTデバッグ接続。<br>開発環境の構成</figcaption>
+    </figure>
+    <figure class="photo-frame">
+      <img src="hw-generations-slides/assets/pana_mcu_board_diagram.png" alt="MCUボードダイアグラム">
+      <figcaption>MCUボードダイアグラム。<br>回路設計の全体像</figcaption>
+    </figure>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.4cm;margin-top:0.3cm;">
+    <div style="background:var(--c-surface);padding:0.3cm;font-size:var(--fs-tiny);">
+      <strong>MCU</strong><br>Nordic nRF5 SDK 17.1.0
+    </div>
+    <div style="background:var(--c-surface);padding:0.3cm;font-size:var(--fs-tiny);">
+      <strong>電源</strong><br>常時ON（スイッチなし）
+    </div>
+    <div style="background:var(--c-surface);padding:0.3cm;font-size:var(--fs-tiny);">
+      <strong>センサー</strong><br>圧力+加速度計
+    </div>
+    <div style="background:var(--c-surface);padding:0.3cm;font-size:var(--fs-tiny);">
+      <strong>金型</strong><br>37,259,200円（税込）
+    </div>
+  </div>
+</section>
+
+<!-- ===== Slide 15: PSNRD 課題 (FS18 Step List) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">PSNRD: 判明した問題点と次世代への教訓</div>
+  <hr class="divider-line">
+  <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-bottom:0.3cm;">運用面と設計面の両方に課題が存在。量産を見据えた再設計と、コスト構造の抜本的見直しが必要に。</p>
+  <ol class="step-list">
+    <li><div><strong>電源スイッチなし</strong><span class="step-desc">常時ONで運用上の制約が大きい。ユーザーがバッテリー管理できず、使用していない時間もバッテリーを消耗。実運用での不便が顕著</span></div></li>
+    <li><div><strong>キャリブレーション未実装</strong><span class="step-desc">センサー個体差の補正ができず精度に限界。同一条件でもデバイスごとに出力が異なり、アルゴリズム精度の上限に直結</span></div></li>
+    <li><div><strong>量産前提の設計ではない</strong><span class="step-desc">検証用途に特化した設計。製品化には筐体・基板・センサー配置の全面再設計が必要。そのまま量産ラインに乗せることは不可能</span></div></li>
+    <li><div><strong>コスト構造の問題</strong><span class="step-desc">金型だけで3,700万円超。パナソニックの大企業コスト構造では継続発注が前提の価格体系となり、スタートアップのスケールに不適合</span></div></li>
+  </ol>
+  <div style="background:var(--c-surface);padding:0.3cm 0.5cm;margin-top:0.3cm;font-size:var(--fs-small);">
+    <strong>→ 次世代への方針:</strong> HW専門チームを新設（テクネライフ）。少量多品種対応の深圳メーカーと連携。電源管理・キャリブレーション・量産設計を最初から組み込む。
+  </div>
+</section>
+
+<!-- ===== Slide 16: Section Divider — 第3世代 (FS2) ===== -->
+<section class="slide section-divider">
+  <div>
+    <span class="gen-badge" style="background:var(--c-gen3);font-size:var(--fs-subtitle);">第3世代</span>
+    <p style="margin-top:0.3cm;">テクネライフ — 量産・製品化</p>
+    <p style="font-size:var(--fs-subtitle);font-weight:400;color:rgba(255,255,255,0.7);margin-top:0.3cm;">2025年〜 | 日本 + 中国深圳 | ardi / Makuake</p>
+  </div>
+</section>
+
+<!-- ===== Slide 17: テクネライフ 経緯 (FS5 Two-Panel) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">テクネライフ: 体制と量産パイプライン</div>
+  <hr class="divider-line">
+  <div class="two-panel">
+    <div>
+      <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-bottom:0.2cm;">HW TLと回路・FWエンジニアの2名体制でテクネライフを設立。深圳Olive Technology（100人規模）が製造。ES1で感圧センサーの品質問題が発覚し、パートナーを変更してES2で改良。</p>
+      <ul style="font-size:var(--fs-body);line-height:1.7;">
+        <li>HW TL + 回路・FWエンジニアの2名体制</li>
+        <li>深圳 Olive Technology (100人規模) が製造</li>
+        <li>一体型→分離型（センサー+インソール）へ構造転換</li>
+      </ul>
+      <div style="display:flex;align-items:center;gap:0.2cm;margin-top:0.4cm;flex-wrap:wrap;">
+        <div class="result-card" style="text-align:center;padding:0.25cm 0.3cm;border-left:3px solid var(--c-gen3);flex:1;min-width:2.5cm;">
+          <p style="font-size:var(--fs-body);font-weight:700;">ES1</p>
+          <p style="font-size:var(--fs-tiny);color:var(--c-subtle);">品質問題発覚</p>
+        </div>
+        <span style="color:var(--c-subtle);font-size:var(--fs-small);">→</span>
+        <div class="result-card" style="text-align:center;padding:0.25cm 0.3cm;border-left:3px solid var(--c-gen3);flex:1;min-width:2.5cm;">
+          <p style="font-size:var(--fs-body);font-weight:700;">ES2</p>
+          <p style="font-size:var(--fs-tiny);color:var(--c-subtle);">センサー改良</p>
+        </div>
+        <span style="color:var(--c-subtle);font-size:var(--fs-small);">→</span>
+        <div class="result-card" style="text-align:center;padding:0.25cm 0.3cm;flex:1;min-width:2cm;">
+          <p style="font-size:var(--fs-body);font-weight:700;">CS</p>
+          <p style="font-size:var(--fs-tiny);color:var(--c-subtle);">出荷済</p>
+        </div>
+        <span style="color:var(--c-subtle);font-size:var(--fs-small);">→</span>
+        <div class="result-card" style="text-align:center;padding:0.25cm 0.3cm;flex:1;min-width:2cm;">
+          <p style="font-size:var(--fs-body);font-weight:700;">PP</p>
+        </div>
+        <span style="color:var(--c-subtle);font-size:var(--fs-small);">→</span>
+        <div class="result-card" style="text-align:center;padding:0.25cm 0.3cm;background:var(--c-gen3);flex:1;min-width:2.5cm;">
+          <p style="font-size:var(--fs-body);font-weight:700;color:#fff;">MP</p>
+          <p style="font-size:var(--fs-tiny);color:rgba(255,255,255,0.8);">1,500台</p>
+        </div>
+      </div>
+    </div>
+    <figure class="photo-frame">
+      <img src="hw-generations-slides/assets/ardi_pair_with_charger.png" alt="ardiインソール + 充電ドック">
+      <figcaption>ardiインソール + マグネット式充電ドック。<br>USB 1本で左右同時充電（約2時間）</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== Slide 18: テクネライフ HW構造 (FS17 Photo Grid 2) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">ardi インソールの積層構造</div>
+  <hr class="divider-line">
+  <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-bottom:0.3cm;">6層の積層構造で、トップシート・クッション・センサーシート・基板・バッテリーが収まる。分離型設計によりセンサー部の交換・メンテナンスが可能。</p>
+  <div class="photo-grid-2">
+    <figure class="photo-frame">
+      <img src="hw-generations-slides/assets/ardi_design_6layer_annotated.jpg" alt="ardi 6層構造アノテーション付き">
+      <figcaption>6層構造の断面図。各層の素材と役割をアノテーション。<br>トップ→クッション→センサーシート→基板→バッテリー→ソール</figcaption>
+    </figure>
+    <figure class="photo-frame">
+      <img src="hw-generations-slides/assets/ardi_exploded_4layer.png" alt="ardi 分解図">
+      <figcaption>積層分解図。分離型構造によりセンサー部と<br>インソール本体を独立して製造・組立可能</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== Slide 19: テクネライフ スペック (FS5 Two-Panel + Spec Grid) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">ardi (テクネライフ): 製品HW仕様</div>
+  <hr class="divider-line">
+  <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-bottom:0.3cm;">MCUはnRF54L15、センサーは加速度+角速度+感圧の3種。Bluetooth 2.4GHz、IPX7防水、マグネット式充電で60h+駆動。iOS 14以上対応。</p>
+  <div class="two-panel">
+    <div class="spec-grid">
+      <div class="spec-item">
+        <p class="spec-label">MCU</p>
+        <p class="spec-value">Nordic nRF54L15<br>(Cortex-M33 @128MHz)</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">センサー</p>
+        <p class="spec-value">加速度 + 角速度 + 感圧<br>(IMU: ICM-42670)</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">通信</p>
+        <p class="spec-value">Bluetooth (2.4GHz)</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">防水</p>
+        <p class="spec-value">IPX7</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">バッテリー</p>
+        <p class="spec-value">60h+連続 / 8h×7日</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">充電</p>
+        <p class="spec-value">マグネット式 (USB)<br>1本で左右同時 / 約2h</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">サイズ</p>
+        <p class="spec-value">S / M / L の3サイズ</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">対応OS</p>
+        <p class="spec-value">iOS 14以上</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">ADC</p>
+        <p class="spec-value">12bit</p>
+      </div>
+      <div class="spec-item">
+        <p class="spec-label">QC</p>
+        <p class="spec-value">キャリブレーション工程込</p>
+      </div>
+    </div>
+    <figure class="photo-frame">
+      <img src="hw-generations-slides/assets/cp2024_mcu_block_diagram.png" alt="MCUブロック図">
+      <figcaption>MCUブロック図（※PSNRD時代の設計を継承）。<br>nRF54L15ベースに再設計</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== Slide 20: テクネライフ システム (FS17) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">開発中のシステムと検証環境</div>
+  <hr class="divider-line">
+  <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-bottom:0.3cm;">圧力マッピング、センサー配置最適化、PCB設計、充電IC検証など、量産に向けたエンジニアリングの各フェーズを記録。※写真はPSNRD→テクネライフ移行期の開発過程。</p>
+  <div class="photo-grid-4">
+    <figure class="photo-frame">
+      <img src="hw-generations-slides/assets/cp2024_pressure_mapping_software.png" alt="圧力マッピングソフトウェア">
+      <figcaption>圧力マッピングソフトウェア。<br>リアルタイムヒートマップ表示</figcaption>
+    </figure>
+    <figure class="photo-frame">
+      <img src="hw-generations-slides/assets/sensor_pressure_layout.png" alt="センサー配置図">
+      <figcaption>センサー配置図。<br>足裏の圧力ポイントに最適化</figcaption>
+    </figure>
+    <figure class="photo-frame">
+      <img src="hw-generations-slides/assets/imu_pcb_design_full.png" alt="IMU PCB設計">
+      <figcaption>IMU PCB設計。<br>多層配線の実装レイアウト</figcaption>
+    </figure>
+    <figure class="photo-frame">
+      <img src="hw-generations-slides/assets/cp2024_charger_verification.png" alt="充電器検証">
+      <figcaption>充電器検証環境。<br>MP2667充電ICの動作確認</figcaption>
+    </figure>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.4cm;margin-top:0.3cm;">
+    <div style="background:var(--c-surface);padding:0.3cm;font-size:var(--fs-tiny);">
+      <strong>圧力マッピング</strong><br>リアルタイムヒートマップで足裏の荷重分布を可視化。センサー配置の最適化に使用
+    </div>
+    <div style="background:var(--c-surface);padding:0.3cm;font-size:var(--fs-tiny);">
+      <strong>センサー配置</strong><br>足裏の主要圧力ポイント（踵・母趾球・小趾球）にセンサーを最適配置
+    </div>
+    <div style="background:var(--c-surface);padding:0.3cm;font-size:var(--fs-tiny);">
+      <strong>IMU PCB</strong><br>ICM-42670（6軸）搭載。加速度+ジャイロで歩行パターンを高精度に検出
+    </div>
+    <div style="background:var(--c-surface);padding:0.3cm;font-size:var(--fs-tiny);">
+      <strong>充電IC</strong><br>MP2667ベース。マグネット式USBで左右同時充電。約2hでフル充電
+    </div>
+  </div>
+</section>
+
+<!-- ===== Slide 20.5: ardiアプリ (追加スライド) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">ardi スマホアプリ — ユーザーインターフェース</div>
+  <hr class="divider-line">
+  <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-bottom:0.3cm;">tg0のPC Unity UIから、PSNRDのデータ収集専用を経て、第3世代でスマホアプリ（ardi）に到達。iOS 14以上対応。</p>
+  <div class="two-panel">
+    <div>
+      <h3 style="font-size:var(--fs-subtitle);margin-bottom:0.3cm;">UI/UXの世代進化</h3>
+      <ul style="font-size:var(--fs-body);line-height:1.8;">
+        <li><strong>tg0:</strong> PC専用 Unity UI + Web。データ可視化は<br>開発者向け。エンドユーザー操作を想定せず</li>
+        <li><strong>PSNRD:</strong> UIなし。純粋にデータ収集デバイスとして<br>運用。アルゴリズム検証に特化</li>
+        <li><strong>テクネライフ (ardi):</strong> スマホアプリで体型分析・<br>歩行データ可視化。一般ユーザー向けUX</li>
+      </ul>
+      <div class="spec-grid" style="margin-top:0.4cm;">
+        <div class="spec-item">
+          <p class="spec-label">対応OS</p>
+          <p class="spec-value">iOS 14以上</p>
+        </div>
+        <div class="spec-item">
+          <p class="spec-label">主要機能</p>
+          <p class="spec-value">体型分析・歩行記録</p>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.3cm;">
+      <figure class="photo-frame">
+        <img src="hw-generations-slides/assets/cp_ardi_app_iphone.png" alt="ardiアプリ iPhone画面" style="max-height:6cm;">
+        <figcaption>ardiアプリ メイン画面</figcaption>
+      </figure>
+      <figure class="photo-frame">
+        <img src="hw-generations-slides/assets/ardi_app_bodyshape.png" alt="ardi体型分析画面" style="max-height:6cm;">
+        <figcaption>体型分析の結果表示</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Slide 21: 物理スペック比較 (FS16) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">物理スペック比較</div>
+  <hr class="divider-line">
+  <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-bottom:0.3cm;">3世代の物理的な仕様を並列比較。厚み・充電方式・サイズ展開・駆動時間など、フォームファクターの変遷。</p>
+  <table class="gen-table">
+    <thead>
+      <tr>
+        <th style="width:3.2cm;"></th>
+        <th><span class="gen-badge" style="background:var(--c-gen1);">第1世代</span> tg0</th>
+        <th><span class="gen-badge" style="background:var(--c-gen2);">第2世代</span> PSNRD</th>
+        <th><span class="gen-badge" style="background:var(--c-gen3);">第3世代</span> テクネライフ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="row-header">インソール厚さ</td><td>10mm</td><td>不明</td><td>要確認</td></tr>
+      <tr><td class="row-header">サイズ展開</td><td>1サイズ（26.5cm）</td><td>不明</td><td>3サイズ（S/M/L）</td></tr>
+      <tr><td class="row-header">充電方式</td><td>ワイヤレス充電</td><td>なし（常時ON）</td><td>マグネット式充電</td></tr>
+      <tr><td class="row-header">駆動時間</td><td>30時間</td><td>不明</td><td>60h+</td></tr>
+      <tr><td class="row-header">電源スイッチ</td><td>あり</td><td>なし</td><td>あり</td></tr>
+      <tr><td class="row-header">防水</td><td>水没5分試験クリア</td><td>不明</td><td>IPX7</td></tr>
+      <tr><td class="row-header">試作数</td><td>5ペア</td><td>不明</td><td>ES1→ES2→CS→MP</td></tr>
+      <tr><td class="row-header">構造</td><td>ワンピース一体型</td><td>一体型</td><td>分離型（センサー+本体）</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===== Slide 22: センサー比較 (FS16) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">センサー方式・配置の比較</div>
+  <hr class="divider-line">
+  <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-bottom:0.3cm;">センサー方式の世代比較。tg0は独自の静電容量式12点、PSNRDは圧力+加速度計、テクネライフは抵抗膜式でサプライヤーを並行評価中。</p>
+  <table class="gen-table">
+    <thead>
+      <tr>
+        <th style="width:3.2cm;"></th>
+        <th><span class="gen-badge" style="background:var(--c-gen1);">第1世代</span> tg0</th>
+        <th><span class="gen-badge" style="background:var(--c-gen2);">第2世代</span> PSNRD</th>
+        <th><span class="gen-badge" style="background:var(--c-gen3);">第3世代</span> テクネライフ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="row-header">方式</td><td>静電容量式<br>（TG0独自技術）</td><td>圧力センサー +<br>加速度計</td><td>加速度+角速度+<br>感圧センサー</td></tr>
+      <tr><td class="row-header">センサー点数</td><td>12点</td><td>不明</td><td>感圧+IMU 6軸</td></tr>
+      <tr><td class="row-header">IMU</td><td>なし</td><td>加速度計内蔵</td><td>ICM-42670<br>（加速度+ジャイロ）</td></tr>
+      <tr><td class="row-header">ADC</td><td>不明</td><td>不明</td><td>12bit</td></tr>
+      <tr><td class="row-header">サンプリング</td><td>最低60Hz</td><td>不明</td><td>要確認</td></tr>
+      <tr><td class="row-header">キャリブレーション</td><td>なし</td><td>未実装</td><td>QC工程に含む<br>（ES2で改善）</td></tr>
+      <tr><td class="row-header">サプライヤー</td><td>TG0内製</td><td>パナソニック</td><td>台湾アルファ →<br>Soushine/Unigrade検討</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===== Slide 23: 変遷まとめ (FS4 Multi-Box Grid variant) ===== -->
+<section class="slide content-slide">
+  <div class="slide-title">3世代の変遷まとめ</div>
+  <hr class="divider-line">
+  <p style="font-size:var(--fs-small);color:var(--c-subtle);margin-bottom:0.3cm;">3世代を通じた4軸での変更点。各世代で判明した問題が次世代の設計方針を決定し、段階的に製品品質へ到達。</p>
+  <div class="box-grid" style="grid-template-columns:1fr 1fr;gap:0.4cm;">
+    <div class="box" style="padding:0.4cm;">
+      <strong>センサー方式</strong>
+      <div style="display:flex;align-items:center;gap:0.3cm;margin:0.2cm 0;">
+        <span style="font-size:var(--fs-tiny);color:var(--c-subtle);flex:1;">静電容量式 (tg0独自)</span>
+        <span style="font-size:var(--fs-subtitle);color:var(--c-subtle);">→</span>
+        <span style="font-size:var(--fs-body);font-weight:600;flex:1;">加速度+角速度+感圧</span>
+      </div>
+      <p style="font-size:var(--fs-tiny);color:var(--c-subtle);">IMU追加で歩行解析精度を向上。独自方式から汎用部品へ切り替え、量産安定性を確保</p>
+    </div>
+    <div class="box" style="padding:0.4cm;">
+      <strong>MCU / 通信</strong>
+      <div style="display:flex;align-items:center;gap:0.3cm;margin:0.2cm 0;">
+        <span style="font-size:var(--fs-tiny);color:var(--c-subtle);flex:1;">汎用MCU + BLE5</span>
+        <span style="font-size:var(--fs-subtitle);color:var(--c-subtle);">→</span>
+        <span style="font-size:var(--fs-body);font-weight:600;flex:1;">nRF54L15 + BT 2.4GHz</span>
+      </div>
+      <p style="font-size:var(--fs-tiny);color:var(--c-subtle);">Nordic系に統一。SDK・ツールチェーン共通化でFW開発効率向上。Cortex-M33で処理性能確保</p>
+    </div>
+    <div class="box" style="padding:0.4cm;">
+      <strong>UI / データ表示</strong>
+      <div style="display:flex;align-items:center;gap:0.3cm;margin:0.2cm 0;">
+        <span style="font-size:var(--fs-tiny);color:var(--c-subtle);flex:1;">PC Unity UI</span>
+        <span style="font-size:var(--fs-subtitle);color:var(--c-subtle);">→</span>
+        <span style="font-size:var(--fs-body);font-weight:600;flex:1;">スマホアプリ (ardi)</span>
+      </div>
+      <p style="font-size:var(--fs-tiny);color:var(--c-subtle);">PC専用ツール→UIなし（データ収集特化）→モバイルアプリへ。一般ユーザーへの配布が可能に</p>
+    </div>
+    <div class="box" style="padding:0.4cm;">
+      <strong>製造体制</strong>
+      <div style="display:flex;align-items:center;gap:0.3cm;margin:0.2cm 0;">
+        <span style="font-size:var(--fs-tiny);color:var(--c-subtle);flex:1;">海外単独 / 日本大手</span>
+        <span style="font-size:var(--fs-subtitle);color:var(--c-subtle);">→</span>
+        <span style="font-size:var(--fs-body);font-weight:600;flex:1;">日中スタートアップ連携</span>
+      </div>
+      <p style="font-size:var(--fs-tiny);color:var(--c-subtle);">少量多品種に対応できる深圳メーカーと連携。大企業コスト構造からの脱却でスケーラブルに</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

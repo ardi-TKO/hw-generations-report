@@ -1,0 +1,62 @@
+/*
+ * THEME: HW Internal
+ * 用途: 社内技術記録・ギーク向け資料
+ * スタイル: モノクロ・ミニマル + 世代カラーアクセント
+ * 抽出元: Projects/村田製作所/hw-generations-slides/css/style.css
+ */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;600;700;900&display=swap');
+
+:root {
+  /* ── カラー ── */
+  --c-surface:        #F9FAFB;  /* カード・テーブルヘッダー背景 */
+  --c-muted:          #F3F4F6;  /* サブタイトルバー・汎用グレー */
+  --c-accent:         #111111;  /* ラベル・強調 */
+  --c-primary:        #111111;  /* ボタン・ガントバー */
+  --c-title:          #111111;  /* スライドタイトル */
+  --c-section-text:   #FFFFFF;  /* セクション区切り文字（白抜き） */
+  --c-border-accent:  #111111;  /* 区切り線 */
+  --c-emphasis:       #111111;  /* ブロック内テキスト */
+  --c-subtle:         #6B7280;  /* 補足テキスト */
+  --c-border:         #E5E7EB;  /* テーブル・キャンバス罫線 */
+  --c-text:           #111111;  /* 本文 */
+  --c-bg:             #FFFFFF;  /* スライド背景 */
+
+  /* ── プレースホルダ ── */
+  --c-placeholder-bg:     #FEF3C7;
+  --c-placeholder-border: #F59E0B;
+  --c-placeholder-text:   #92400E;
+
+  /* ── 世代カラー（テーマ拡張） ── */
+  --c-gen1: #2563EB;
+  --c-gen2: #7C3AED;
+  --c-gen3: #059669;
+
+  /* ── タイポグラフィ ── */
+  --font-head:    'Noto Sans JP', sans-serif;
+  --font-body:    'Noto Sans JP', sans-serif;
+  --fs-section:   36pt;   /* セクション区切り */
+  --fs-big-num:   28pt;   /* 大きな数値 */
+  --fs-title:     20pt;   /* スライドタイトル */
+  --fs-cover-h:   28pt;   /* 表紙見出し */
+  --fs-cover-txt: 14pt;   /* 表紙テキスト */
+  --fs-subtitle:  13pt;   /* サブタイトル・表ヘッダ */
+  --fs-body:      11pt;   /* 本文 */
+  --fs-small:     10pt;   /* リスト・テーブルセル */
+  --fs-tiny:      9pt;    /* 注釈・キャプション */
+  --fs-micro:     8pt;    /* スケジュール */
+  --fs-id:        11pt;   /* 表紙ID */
+
+  /* ── セクション区切り ── */
+  --c-section-bg:  #111111;  /* ダークセクション区切り */
+
+  /* ── レイアウト ── */
+  --slide-width:   33.87cm;
+  --slide-height:  19.05cm;
+  --slide-padding: 1.2cm 1cm 0.8cm 1cm;
+}
+
+/* ── 印刷時の背景色保持 ── */
+body {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
